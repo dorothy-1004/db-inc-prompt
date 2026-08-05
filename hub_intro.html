@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DB Inc. 생성형 AI 교육 안내</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #E8451A;
+      --green:  #3DAA35;
+      --blue:   #3BAEE0;
+      --dark:   #1A2E1A;
+      --text:   #2D3748;
+      --muted:  #718096;
+      --bg:     #F7F9F7;
+      --white:  #FFFFFF;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-symbol {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .logo-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #1A5C28 0%, #2D7A35 50%, #1A5C28 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 72px 24px 64px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #7EE07A;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #7EE07A;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      margin-top: 2px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 48px;
+      max-width: 560px;
+    }
+
+    /* ── AUDIENCE CARDS ── */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    @media (max-width: 700px) {
+      .audience-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.9rem; }
+      .section-title { font-size: 1.5rem; }
+    }
+
+    .audience-card {
+      background: var(--white);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .audience-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+    }
+
+    .card-top {
+      padding: 32px 32px 24px;
+    }
+
+    .card-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .icon-orange { background: #FFF0EB; }
+    .icon-blue   { background: #EBF7FF; }
+
+    .card-audience-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .label-orange { color: var(--orange); }
+    .label-blue   { color: var(--blue); }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.3px;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    /* ── SESSION LIST ── */
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .session-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .session-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .num-orange { background: #FFF0EB; color: var(--orange); }
+    .num-blue   { background: #EBF7FF; color: var(--blue); }
+
+    .session-content {}
+    .session-name {
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+    .session-topics {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ── CARD BOTTOM (CTA) ── */
+    .card-bottom {
+      padding: 20px 32px;
+      border-top: 1px solid var(--border);
+      background: #FAFAFA;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-meta-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .cta-btn:hover {
+      opacity: 0.88;
+      transform: translateX(2px);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    /* ── CURRICULUM OVERVIEW ── */
+    .curriculum-section {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .curriculum-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 800px) {
+      .curriculum-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .curriculum-grid { grid-template-columns: 1fr; }
+    }
+
+    .curriculum-card {
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .curriculum-card .c-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .curriculum-card .c-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .curriculum-card .c-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .curriculum-card .c-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .c0 { background: #FDF2F8; border-color: #F9A8D4; }
+    .c0 .c-num { color: #DB2777; }
+    .c1 { background: #EFF6FF; border-color: #BFDBFE; }
+    .c1 .c-num { color: #1D4ED8; }
+    .c2 { background: #ECFDF5; border-color: #6EE7B7; }
+    .c2 .c-num { color: #059669; }
+    .c3 { background: #FFFBEB; border-color: #FDE68A; }
+    .c3 .c-num { color: #D97706; }
+    .c4 { background: #F5F3FF; border-color: #C4B5FD; }
+    .c4 .c-num { color: #7C3AED; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+
+    footer strong {
+      color: rgba(255,255,255,0.9);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 16px 20px; }
+      .hero { padding: 48px 20px 44px; }
+      .hero-stats { gap: 24px; }
+      .card-top { padding: 24px 20px 20px; }
+      .card-bottom { padding: 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="logo">
+    <svg class="logo-symbol" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="18" height="18" rx="4" fill="#E8451A"/>
+      <rect x="22" width="18" height="18" rx="4" fill="#3DAA35"/>
+      <rect y="22" width="18" height="18" rx="4" fill="#3BAEE0"/>
+      <rect x="22" y="22" width="18" height="18" rx="4" fill="#1A5C28"/>
+    </svg>
+    <div>
+      <div class="logo-text">DB Inc.</div>
+      <div class="logo-sub">생성형 AI 교육 안내</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-badge">✦ Generative AI Training 2026</div>
+  <h1>DB Inc. <span>생성형 AI</span><br/>임직원 교육 프로그램</h1>
+  <p>Gemini와 Google Workspace를 활용하여<br/>실무 업무 효율을 높이는 4시간 실습 교육</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">4h</span>
+      <div class="stat-label">교육 시간</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5</span>
+      <div class="stat-label">세션 구성</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">50+</span>
+      <div class="stat-label">실습 프롬프트</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2</span>
+      <div class="stat-label">대상 그룹</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AUDIENCE SECTION ── -->
+<section class="section">
+  <div class="section-label">대상별 교육 안내</div>
+  <div class="section-title">나에게 맞는 교육을 선택하세요</div>
+  <div class="section-desc">직무 특성에 맞게 설계된 맞춤형 실습 프롬프트로 바로 업무에 적용할 수 있습니다.</div>
+
+  <div class="audience-grid">
+
+    <!-- 카드 1: 임원/비기술 직군 -->
+    <div class="audience-card">
+      <div class="card-top">
+        <div class="card-icon-wrap icon-orange">👔</div>
+        <div class="card-audience-label label-orange">임원/비기술 직군</div>
+        <div class="card-title">리더의 일상 업무를<br/>AI로 자동화</div>
+        <div class="card-desc">경쟁사 분석, 보고서 작성, 이메일 처리, 계약서 검토 등 리더가 매일 마주하는 업무를 Gemini로 빠르게 처리하는 방법을 배웁니다.</div>
+
+        <div class="session-list">
+          <div class="session-item">
+            <span class="session-num num-orange">Session 0</span>
+            <div class="session-content">
+              <div class="session-name">워밍업 미니게임</div>
+              <div class="session-topics">이미지 생성 · Canvas 바이브코딩</div>
+            </div>
+          </div>
+          <div class="session-item">
+            <span class="session-num num-orange">Session 1</span>
+            <div class="session-content">
+              <div class="session-name">AI 생태계 이해</div>
+              <div class="session-topics">경쟁사 분석 · 보안 가이드라인 · 프롬프트 원칙</div>
+            </div>
+          </div>
+          <div class="session-item">
+            <span class="session-num num-orange">Session 2</span>
+            <div class="session-content">
+              <div class="session-name">일상 유틸리티</div>
+              <div class="session-topics">딥리서치 · 출장 일정 · 영문 이메일 · 보고서</div>
+            </div>
+          </div>
+          <div class="session-item">
+            <span class="session-num num-orange">Session 3</span>
+            <div class="session-content">
+              <div class="session-name">워크스페이스 연동</div>
+              <div class="session-topics">Gmail · Google Docs · Drive 실무 연동</div>
+            </div>
+          </div>
+          <div class="session-item">
+            <span class="session-num num-orange">Session 4</span>
+            <div class="session-content">
+              <div class="session-name">NotebookLM &amp; Gems</div>
+              <div class="session-topics">다중 문서 분석 · 나만의 AI 봇 구축</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-bottom">
+        <div class="card-meta-badges">
+          <span class="meta-badge">📄 30+ 프롬프트</span>
+          <span class="meta-badge">📎 부록 포함</span>
+        </div>
+        <a class="cta-btn btn-orange" href="https://files.manuscdn.com/user_upload_by_module/session_file/90885154/GJTGCtvrRWviHHSa.html" target="_blank" rel="noopener">
+          실습 프롬프트 열기 →
+        </a>
+      </div>
+    </div>
+
+    <!-- 카드 2: PM 대상 -->
+    <div class="audience-card">
+      <div class="card-top">
+        <div class="card-icon-wrap icon-blue">🗂️</div>
+        <div class="card-audience-label label-blue">프로젝트 매니저 (PM)</div>
+        <div class="card-title">PM 실무에 특화된<br/>AI 활용법</div>
+        <div class="card-desc">RFP 분석, 장애 리포트 처리, 스프린트 회의록, 계약서 리스크 추출, 제안서 디펜스 봇 등 PM의 핵심 업무를 AI로 처리합니다.</div>
+
+        <div class="session-list">
+          <div class="session-item">
+            <span class="session-num num-blue">Session 0</span>
+            <div class="session-content">
+              <div class="session-name">워밍업 미니게임</div>
+              <div class="session-topics">이미지 생성 · Canvas 바이브코딩</div>
+            </div>
+          </div>
+          <div class="session-item">
+            <span class="session-num num-blue">Session 1</span>
+            <div class="session-content">
+              <div class="session-name">AI 생태계 이해</div>
+              <div class="session-topics">RFP 분석 · 장애 리포트 리스크 분석</div>
+            </div>
+          </div>
+          <div class="session-item">
+            <span class="session-num num-blue">Session 2</span>
+            <div class="session-content">
+              <div class="session-name">PM 일상 유틸리티</div>
+              <div class="session-topics">기술 트렌드 조사 · 영문 이메일 처리</div>
+            </div>
+          </div>
+          <div class="session-item">
+            <span class="session-num num-blue">Session 3</span>
+            <div class="session-content">
+              <div class="session-name">워크스페이스 연동</div>
+              <div class="session-topics">이메일 요약 · 회의록 보고서 · 계약서 검토</div>
+            </div>
+          </div>
+          <div class="session-item">
+            <span class="session-num num-blue">Session 4</span>
+            <div class="session-content">
+              <div class="session-name">NotebookLM &amp; Gems</div>
+              <div class="session-topics">RFP·평가표 교차 분석 · 제안서 디펜스 봇</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-bottom">
+        <div class="card-meta-badges">
+          <span class="meta-badge">📄 30+ 프롬프트</span>
+          <span class="meta-badge">📂 더미데이터 6종</span>
+        </div>
+        <a class="cta-btn btn-blue" href="https://prahalady.github.io/db-inc-pm-prompts/" target="_blank" rel="noopener">
+          실습 프롬프트 열기 →
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /audience-grid -->
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CURRICULUM OVERVIEW ── -->
+<section class="curriculum-section">
+  <div class="curriculum-inner">
+    <div class="section-label">커리큘럼 구성</div>
+    <div class="section-title">5개 세션, 4시간 완성</div>
+    <div class="section-desc">워밍업부터 나만의 AI 봇 구축까지, 단계별로 Gemini 활용 역량을 키웁니다.</div>
+
+    <div class="curriculum-grid">
+      <div class="curriculum-card c0">
+        <span class="c-num">SESSION 0</span>
+        <span class="c-icon">🎮</span>
+        <div class="c-title">워밍업<br/>미니게임</div>
+        <div class="c-desc">이미지 생성과 Canvas 코딩으로 Gemini와 친해지기</div>
+      </div>
+      <div class="curriculum-card c1">
+        <span class="c-num">SESSION 1</span>
+        <span class="c-icon">🔍</span>
+        <div class="c-title">AI 생태계<br/>이해</div>
+        <div class="c-desc">프롬프트 원칙, 보안 가이드라인, 실무 문서 분석</div>
+      </div>
+      <div class="curriculum-card c2">
+        <span class="c-num">SESSION 2</span>
+        <span class="c-icon">☀️</span>
+        <div class="c-title">일상<br/>유틸리티</div>
+        <div class="c-desc">딥리서치, 일정 설계, 이메일 처리, 보고서 작성</div>
+      </div>
+      <div class="curriculum-card c3">
+        <span class="c-num">SESSION 3</span>
+        <span class="c-icon">🔗</span>
+        <div class="c-title">워크스페이스<br/>연동</div>
+        <div class="c-desc">Gmail · Docs · Drive와 Gemini를 연결한 실무 처리</div>
+      </div>
+      <div class="curriculum-card c4">
+        <span class="c-num">SESSION 4</span>
+        <span class="c-icon">🧠</span>
+        <div class="c-title">NotebookLM<br/>&amp; Gems</div>
+        <div class="c-desc">다중 문서 교차 분석과 나만의 AI 에이전트 구축</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">
+    <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="18" height="18" rx="4" fill="#E8451A"/>
+      <rect x="22" width="18" height="18" rx="4" fill="#3DAA35"/>
+      <rect y="22" width="18" height="18" rx="4" fill="#3BAEE0"/>
+      <rect x="22" y="22" width="18" height="18" rx="4" fill="#1A5C28" opacity="0.8"/>
+    </svg>
+    <span class="footer-logo-text">DB Inc.</span>
+  </div>
+  <strong>DB Inc. 생성형 AI 임직원 교육 프로그램</strong><br/>
+  본 자료는 DB Inc. 임직원 AI 활용 교육 목적으로 제작되었습니다.<br/>
+  © 2026 DB Inc. All rights reserved. &nbsp;|&nbsp; Made by <strong>Dorothy J</strong>
+</footer>
+
+</body>
+</html>
