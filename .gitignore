@@ -1,0 +1,9 @@
+# 운영체제가 자동으로 만드는 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 비밀 정보 (실수로 올리지 않도록)
+.env
+*.key
+secrets/
